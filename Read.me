@@ -1,0 +1,51 @@
+Ticket Service
+
+Overview
+This project implements a simple ticket purchasing service that validates requests, calculates pricing, processes payments, reserves seats, and handles failures with a retry mechanism.
+
+Features
+Supports three ticket types:
+ADULT (£25)
+CHILD (£15)
+INFANT (£0, no seat required)
+
+Enforces business rules:
+Maximum of 25 tickets per purchase
+At least one adult required if buying child/infant tickets
+
+Calculates:
+Total payment amount
+Number of seats (infants excluded)
+Integrates with external services:
+Payment processing
+Seat reservation
+Stores ticket purchases with status:
+PENDING, SUCCESS, FAILED
+Automatically retries failed transactions
+
+API Endpoint
+Purchase Tickets
+POST /purchase?accountId=1
+Request Body
+[
+  { "type": "ADULT", "noOfTickets": 2 },
+  { "type": "CHILD", "noOfTickets": 1 },
+  { "type": "INFANT", "noOfTickets": 1 }
+]
+
+How It Works
+Validate request and business rules
+Count tickets by type
+Calculate total cost and seats
+Save purchase as PENDING
+Call payment and seat services
+
+Update status:
+SUCCESS if all operations succeed
+FAILED if any operation fails
+Failed transactions are retried automatically by a scheduled job
+
+![test_image](test_image.png)
+![postman_image](postman_image.png)
+![postman_image2](postman_image2.png)
+![postman_image3](postman_image3.png)
